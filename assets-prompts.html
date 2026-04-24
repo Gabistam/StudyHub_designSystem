@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assets Prompts Nano Banana — MDS B3 DEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --admin-primary: #6366F1;
+  --admin-light: #818CF8;
+  --admin-secondary: #8B5CF6;
+  --admin-accent: #F59E0B;
+  --admin-bg: #0F1729;
+  --admin-surface: #1E2640;
+  --admin-border: rgba(99,102,241,0.25);
+
+  --prof-primary: #6ECFB5;
+  --prof-dark: #4DB8A0;
+  --prof-secondary: #A78BFA;
+  --prof-accent: #F5C842;
+
+  --stud-primary: #8B7CF6;
+  --stud-dark: #7C3AED;
+  --stud-secondary: #E879A0;
+  --stud-accent: #F5C842;
+
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: #F1F0F7;
+  color: #1A1A2E;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.ds-header {
+  background: linear-gradient(135deg, #0F1729 0%, #1E2640 55%, #252D47 100%);
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.ds-header::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 360px; height: 360px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.13) 0%, transparent 70%);
+}
+.ds-header::after {
+  content: '';
+  position: absolute; bottom: -50px; left: 25%;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,121,160,0.08) 0%, transparent 70%);
+}
+.header-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.header-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,200,66,0.12);
+  border: 1px solid rgba(245,200,66,0.3);
+  border-radius: var(--radius-full);
+  padding: 6px 16px;
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  color: #FCD34D; letter-spacing: 0.07em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.header-badge span { width: 6px; height: 6px; background: #FCD34D; border-radius: 50%; animation: pulse 2s infinite; }
+.ds-header h1 {
+  font-family: var(--font-display); font-size: 34px; font-weight: 800;
+  color: #F1F5F9; line-height: 1.2; margin-bottom: 10px;
+}
+.ds-header h1 em { font-style: normal; color: #818CF8; }
+.ds-header p { color: #94A3B8; font-size: 14px; line-height: 1.6; max-width: 520px; margin-bottom: 24px; }
+.header-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.header-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+  padding: 5px 14px; font-size: 12px; font-weight: 500; color: #CBD5E1;
+}
+.header-pill.p1 { border-color: rgba(99,102,241,0.4); color: #818CF8; }
+.header-pill.p2 { border-color: rgba(110,207,181,0.4); color: #6ECFB5; }
+.header-pill.p3 { border-color: rgba(232,121,160,0.4); color: #F9A8D4; }
+.header-pill.p4 { border-color: rgba(245,200,66,0.4); color: #FCD34D; }
+
+/* ── TABS ── */
+.tabs-wrapper {
+  background: #fff; border-bottom: 1px solid #E2E8F0;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.tabs-inner { max-width: 1100px; margin: 0 auto; display: flex; padding: 0 40px; overflow-x: auto; }
+.tab-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 16px 20px;
+  font-family: var(--font-display); font-size: 13px; font-weight: 600;
+  color: #64748B; border: none; background: none; cursor: pointer;
+  border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s;
+}
+.tab-btn:hover { color: #1A1A2E; }
+.tab-btn.active { color: var(--admin-primary); border-bottom-color: var(--admin-primary); }
+.tab-btn.active.t-illus { color: #E879A0; border-bottom-color: #E879A0; }
+.tab-btn.active.t-icons { color: #6ECFB5; border-bottom-color: #6ECFB5; }
+.tab-btn.active.t-anim  { color: #F59E0B; border-bottom-color: #F59E0B; }
+.tab-btn.active.t-profil{ color: #8B7CF6; border-bottom-color: #8B7CF6; }
+.tab-dot { width: 8px; height: 8px; border-radius: 50%; }
+.td-illus  { background: #E879A0; }
+.td-icons  { background: #6ECFB5; }
+.td-anim   { background: #F59E0B; }
+.td-profil { background: #8B7CF6; }
+.td-guide  { background: #6366F1; }
+
+/* ── LAYOUT ── */
+.ds-content { max-width: 1100px; margin: 0 auto; padding: 40px; }
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.section-title {
+  font-family: var(--font-display); font-size: 21px; font-weight: 800;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title .icon-bg {
+  width: 42px; height: 42px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.section-desc { font-size: 14px; color: #64748B; margin-bottom: 32px; line-height: 1.6; }
+.sub-label {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: #94A3B8;
+  margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0;
+}
+
+/* ── PROMPT CARD ── */
+.prompt-card {
+  border-radius: var(--radius-xl);
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.prompt-card-header {
+  padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.prompt-card-header-left { display: flex; align-items: center; gap: 12px; }
+.prompt-card-emoji { font-size: 24px; }
+.prompt-card-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: white; }
+.prompt-card-sub { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+.prompt-card-profil {
+  display: flex; gap: 6px;
+}
+.profil-pill {
+  padding: 4px 10px; border-radius: var(--radius-full);
+  font-family: var(--font-display); font-size: 10px; font-weight: 700;
+  background: rgba(255,255,255,0.15); color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* header colors */
+.hc-illus-admin { background: linear-gradient(135deg, #6366F1, #8B5CF6); }
+.hc-illus-prof  { background: linear-gradient(135deg, #6ECFB5, #4DB8A0); }
+.hc-illus-stud  { background: linear-gradient(135deg, #E879A0, #7C3AED); }
+.hc-icons       { background: linear-gradient(135deg, #6ECFB5, #A78BFA); }
+.hc-anim        { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+.hc-anim-stud   { background: linear-gradient(135deg, #8B7CF6, #E879A0); }
+.hc-profil-admin{ background: linear-gradient(135deg, #0F1729, #6366F1); }
+.hc-profil-prof { background: linear-gradient(135deg, #F0FDF9, #6ECFB5); }
+.hc-profil-stud { background: linear-gradient(135deg, #F5F0FF, #8B7CF6); }
+
+/* prompt body */
+.prompt-card-body {
+  background: #0F1729;
+  padding: 0;
+}
+.prompt-text-wrap { position: relative; }
+.prompt-text {
+  padding: 20px 24px;
+  font-family: 'Inter', monospace; font-size: 13px; line-height: 1.75;
+  color: #CBD5E1; white-space: pre-wrap; word-break: break-word;
+}
+.prompt-text .c-comment { color: #4B5563; }
+.prompt-text .c-key     { color: #818CF8; font-weight: 600; }
+.prompt-text .c-val     { color: #6ECFB5; }
+.prompt-text .c-str     { color: #FCD34D; }
+.prompt-text .c-pink    { color: #F9A8D4; }
+.prompt-text .c-orange  { color: #FDBA74; }
+
+.copy-btn {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.35);
+  color: #818CF8; border-radius: var(--radius-md);
+  padding: 7px 16px; font-family: var(--font-display); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; z-index: 2;
+}
+.copy-btn:hover { background: rgba(99,102,241,0.35); color: white; }
+.copy-btn.copied { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.4); color: #34D399; }
+
+/* tip box */
+.tip-box {
+  background: rgba(245,200,66,0.08);
+  border: 1px solid rgba(245,200,66,0.25);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-top: 0; border-top: none;
+}
+.tip-box .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.tip-box p { font-size: 12px; color: #D97706; line-height: 1.5; font-weight: 500; }
+.tip-box strong { color: #F59E0B; }
+
+/* format pills */
+.format-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: #1E2640; }
+.format-pill {
+  padding: 4px 12px; border-radius: var(--radius-full);
+  font-family: var(--font-display); font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; gap: 5px;
+}
+.fp-svg  { background: rgba(110,207,181,0.15); color: #6ECFB5; border: 1px solid rgba(110,207,181,0.3); }
+.fp-png  { background: rgba(99,102,241,0.15);  color: #818CF8; border: 1px solid rgba(99,102,241,0.3); }
+.fp-webp { background: rgba(139,124,246,0.15); color: #A78BFA; border: 1px solid rgba(139,124,246,0.3); }
+.fp-json { background: rgba(245,158,11,0.15);  color: #FCD34D; border: 1px solid rgba(245,158,11,0.3); }
+.fp-gif  { background: rgba(232,121,160,0.15); color: #F9A8D4; border: 1px solid rgba(232,121,160,0.3); }
+.fp-size { background: rgba(255,255,255,0.06); color: #94A3B8; border: 1px solid rgba(255,255,255,0.1); }
+
+/* guide section */
+.guide-card {
+  background: white; border: 1px solid #E2E8F0;
+  border-radius: var(--radius-xl); padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.guide-card h4 {
+  font-family: var(--font-display); font-size: 15px; font-weight: 700;
+  color: #1A1A2E; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.guide-step {
+  display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start;
+}
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 12px; font-weight: 800; color: white;
+}
+.sn-indigo  { background: linear-gradient(135deg,#6366F1,#8B5CF6); }
+.sn-mint    { background: linear-gradient(135deg,#6ECFB5,#4DB8A0); }
+.sn-violet  { background: linear-gradient(135deg,#8B7CF6,#7C3AED); }
+.sn-amber   { background: linear-gradient(135deg,#F59E0B,#F97316); }
+.step-body h5 { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: #1A1A2E; margin-bottom: 3px; }
+.step-body p  { font-size: 13px; color: #64748B; line-height: 1.5; }
+
+.workflow-row {
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap; margin: 20px 0;
+}
+.wf-step {
+  background: white; border: 1px solid #E2E8F0;
+  border-radius: var(--radius-lg); padding: 12px 16px;
+  font-family: var(--font-display); font-size: 12px; font-weight: 600;
+  color: #374151; text-align: center; min-width: 120px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.wf-arrow { font-size: 18px; color: #CBD5E1; }
+
+/* profil tabs inside section */
+.profil-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.profil-tab {
+  padding: 8px 18px; border-radius: var(--radius-full);
+  font-family: var(--font-display); font-size: 13px; font-weight: 600;
+  border: 1.5px solid; cursor: pointer; transition: all 0.2s; background: none;
+}
+.pt-admin { border-color: rgba(99,102,241,0.3); color: #6366F1; }
+.pt-admin.active, .pt-admin:hover { background: rgba(99,102,241,0.1); }
+.pt-prof  { border-color: rgba(110,207,181,0.4); color: #4DB8A0; }
+.pt-prof.active, .pt-prof:hover  { background: rgba(110,207,181,0.1); }
+.pt-stud  { border-color: rgba(139,124,246,0.3); color: #8B7CF6; }
+.pt-stud.active, .pt-stud:hover  { background: rgba(139,124,246,0.1); }
+
+.profil-panel { display: none; }
+.profil-panel.active { display: block; animation: fadeIn 0.25s ease; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="ds-header">
+  <div class="header-inner">
+    <div class="header-badge"><span></span> Assets Prompts — Nano Banana 🍌</div>
+    <h1>Prompts <em>Nano Banana</em><br>MDS B3 DEV</h1>
+    <p>4 catégories d'assets visuels, 3 profils utilisateurs. Chaque prompt est optimisé pour Nano Banana avec palette, style et format de sortie.</p>
+    <div class="header-pills">
+      <div class="header-pill p1">🖼️ Illustrations</div>
+      <div class="header-pill p2">🎭 Icônes UI</div>
+      <div class="header-pill p3">🎬 Animations</div>
+      <div class="header-pill p4">🧩 Par profil</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs-inner">
+    <button class="tab-btn active t-illus" onclick="showTab('illus')"><span class="tab-dot td-illus"></span> 🖼️ Illustrations</button>
+    <button class="tab-btn t-icons"  onclick="showTab('icons')"><span class="tab-dot td-icons"></span> 🎭 Icônes UI</button>
+    <button class="tab-btn t-anim"   onclick="showTab('anim')"><span class="tab-dot td-anim"></span> 🎬 Animations</button>
+    <button class="tab-btn t-profil" onclick="showTab('profil')"><span class="tab-dot td-profil"></span> 🧩 Par profil</button>
+    <button class="tab-btn t-guide"  onclick="showTab('guide')"><span class="tab-dot td-guide"></span> 📖 Guide Nano Banana</button>
+  </div>
+</div>
+
+<div class="ds-content">
+
+<!-- ══════════ ILLUSTRATIONS ══════════ -->
+<div id="tab-illus" class="section active">
+  <div class="section-title">
+    <div class="icon-bg" style="background:rgba(232,121,160,0.12)">🖼️</div>
+    Illustrations — Hero & Personnages
+  </div>
+  <p class="section-desc">Illustrations de personnages 3D et scènes hero pour chaque profil. Colle le prompt dans Nano Banana en ajoutant une capture du design system comme image de référence.</p>
+
+  <!-- ADMIN -->
+  <div class="sub-label">👨‍💼 Admin — Dashboard Hero</div>
+  <div class="prompt-card">
+    <div class="prompt-card-header hc-illus-admin">
+      <div class="prompt-card-header-left">
+        <span class="prompt-card-emoji">📊</span>
+        <div>
+          <div class="prompt-card-title">Illustration Hero — Admin</div>
+          <div class="prompt-card-sub">Scène analytique / dashboard dark</div>
+        </div>
+      </div>
+      <div class="prompt-card-profil"><span class="profil-pill">👨‍💼 Admin</span></div>
+    </div>
+    <div class="prompt-card-body">
+      <div class="format-row">
+        <span class="format-pill fp-png">PNG</span>
+        <span class="format-pill fp-webp">WebP</span>
+        <span class="format-pill fp-size">1200×800px</span>
+        <span class="format-pill fp-size">Transparent bg</span>
+      </div>
+      <div class="prompt-text-wrap">
+        <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+        <div class="prompt-text"><span class="c-comment">-- ILLUSTRATION HERO ADMIN --</span>
+
+<span class="c-key">Scène :</span> <span class="c-str">Un administrateur professionnel devant un grand écran holographique dark, entouré de graphiques analytiques flottants, donut charts, KPI cards et tableaux de données lumineux. Posture confiante, costume sobre, ambiance tech futuriste.</span>
+
+<span class="c-key">Style :</span> <span class="c-str">Illustration 3D isométrique moderne, rendu semi-réaliste, qualité production. Lumières néon douces provenant des écrans.</span>
+
+<span class="c-key">Palette :</span> <span class="c-str">Fond transparent ou dégradé très sombre #0F1729. Éléments UI en indigo #6366F1 et violet #8B5CF6. Accents ambre #F59E0B pour les KPIs importants. Lueurs vertes #10B981 pour les métriques positives.</span>
+
+<span class="c-key">Ambiance :</span> <span class="c-str">Dark mode, high-tech, analytique, professionnel. Particules lumineuses subtiles. Ombres colorées portées en indigo.</span>
+
+<span class="c-key">Éléments à inclure :</span> <span class="c-str">Graphique en barres flottant, donut chart semi-transparent, quelques chiffres stylisés (1 248, 78%, +12%), icône de tableau de bord.</span>
+
+<span class="c-key">Format :</span> <span class="c-str">PNG 1200×800px, fond transparent, qualité maximale, pas de texte lisible.</span></div>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Conseil Nano Banana :</strong> Joins une capture de la section Admin du design system comme image de référence pour que les couleurs soient exactes. Utilise la fonction "image + texte" de Nano Banana.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROF -->
+  <div class="sub-label">👨‍🏫 Prof — Illustration pédagogique</div>
+  <div class="prompt-card">
+    <div class="prompt-card-header hc-illus-prof">
+      <div class="prompt-card-header-left">
+        <span class="prompt-card-emoji">📋</span>
+        <div>
+          <div class="prompt-card-title">Illustration Hero — Prof</div>
+          <div class="prompt-card-sub">Scène pédagogique / light menthe</div>
+        </div>
+      </div>
+      <div class="prompt-card-profil"><span class="profil-pill">👨‍🏫 Prof</span></div>
+    </div>
+    <div class="prompt-card-body">
+      <div class="format-row">
+        <span class="format-pill fp-png">PNG</span>
+        <span class="format-pill fp-webp">WebP</span>
+        <span class="format-pill fp-size">1200×800px</span>
+        <span class="format-pill fp-size">Fond clair</span>
+      </div>
+      <div class="prompt-text-wrap">
+        <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+        <div class="prompt-text"><span class="c-comment">-- ILLUSTRATION HERO PROF --</span>
+
+<span class="c-key">Scène :</span> <span class="c-str">Un enseignant bienveillant debout devant un tableau de bord numérique lumineux, montrant un planning de cours avec des cartes de progression d'élèves. Posture détendue et ouverte, tenue casual-professionnelle. Des icônes de cours flottent autour de lui.</span>
+
+<span class="c-key">Style :</span> <span class="c-str">Illustration flat 3D moderne, style éducatif chaleureux, personnage stylisé semi-réaliste. Proportions légèrement stylisées (pas cartoonesques). Lignes épurées.</span>
+
+<span class="c-key">Palette :</span> <span class="c-str">Fond dégradé très clair #F8F7FF vers blanc. Éléments UI en vert menthe #6ECFB5 et #4DB8A0. Accents lavande #A78BFA. Touches ambre #F5C842 pour les notifications. Texte sombre #1A1A2E.</span>
+
+<span class="c-key">Ambiance :</span> <span class="c-str">Light mode, chaleureux, organisé, pédagogique. Ombres portées douces en vert menthe très léger. Atmosphère sereine et professionnelle.</span>
+
+<span class="c-key">Éléments à inclure :</span> <span class="c-str">Cards de cours flottantes (📘📗📙), barre de progression verte, calendrier mini, avatar d'élève stylisé au loin.</span>
+
+<span class="c-key">Format :</span> <span class="c-str">PNG 1200×800px, fond blanc ou très clair, qualité maximale, pas de texte lisible.</span></div>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Conseil Nano Banana :</strong> Pour les déclinaisons (homme/femme, différentes ethnies), utilise la fonction "edit" de Nano Banana en précisant uniquement les caractéristiques du personnage sans modifier le fond ni les éléments UI.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTUDIANT -->
+  <div class="sub-label">🎓 Étudiant — Illustration gamifiée</div>
+  <div class="prompt-card">
+    <div class="prompt-card-header hc-illus-stud">
+      <div class="prompt-card-header-left">
+        <span class="prompt-card-emoji">🚀</span>
+        <div>
+          <div class="prompt-card-title">Illustration Hero — Étudiant</div>
+          <div class="prompt-card-sub">Scène gamifiée / violet & rose</div>
+        </div>
+      </div>
+      <div class="prompt-card-profil"><span class="profil-pill">🎓 Étudiant</span></div>
+    </div>
+    <div class="prompt-card-body">
+      <div class="format-row">
+        <span class="format-pill fp-png">PNG</span>
+        <span class="format-pill fp-webp">WebP</span>
+        <span class="format-pill fp-size">1200×800px</span>
+        <span class="format-pill fp-size">Fond dégradé</span>
+      </div>
+      <div class="prompt-text-wrap">
+        <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+        <div class="prompt-text"><span class="c-comment">-- ILLUSTRATION HERO ÉTUDIANT --</span>
+
+<span class="c-key">Scène :</span> <span class="c-str">Un étudiant enthousiasmé assis sur une pile de livres numériques flottants, entouré de badges XP, d'un ring de progression circulaire violet et de confettis de réussite. Expression joyeuse et motivée. Laptop ouvert avec code visible.</span>
+
+<span class="c-key">Style :</span> <span class="c-str">Illustration 3D colorée et ludique, style gamification moderne. Personnage avec légère exagération des expressions (type Duolingo mais plus mature). Éléments UI en 3D isométrique.</span>
+
+<span class="c-key">Palette :</span> <span class="c-str">Fond dégradé lavande clair #FAF8FF vers #F5F0FF. Éléments UI en violet #8B7CF6 et #7C3AED. Accents rose/magenta #E879A0. Touches dorées #F5C842 pour les badges et trophées. Vert menthe #6ECFB5 pour les checkmarks.</span>
+
+<span class="c-key">Ambiance :</span> <span class="c-str">Énergique, gamifié, motivant, coloré. Particules brillantes et étoiles dorées. Ombres colorées en violet doux. Ambiance "achievement unlocked".</span>
+
+<span class="c-key">Éléments à inclure :</span> <span class="c-str">Trophée 3D doré, badge "Level 8", ring de progression violet (72%), étoiles dorées flottantes, icône de streak de feu 🔥, confettis violet et rose.</span>
+
+<span class="c-key">Format :</span> <span class="c-str">PNG 1200×800px, fond transparent ou dégradé très clair, qualité maximale, pas de texte lisible.</span></div>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Conseil Nano Banana :</strong> Génère d'abord une version neutre puis utilise l'édition pour créer les variantes (fille/garçon, différentes tenues). La cohérence de personnage de Nano Banana est excellente pour ce type de déclinaison.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ICÔNES UI ══════════ -->
+<div id="tab-icons" class="section">
+  <div class="section-title">
+    <div class="icon-bg" style="background:rgba(110,207,181,0.12)">🎭</div>
+    Icônes UI — Navigation & Actions
+  </div>
+  <p class="section-desc">Sets d'icônes cohérents pour les 3 interfaces. Style ligne épurée avec remplissage sélectif selon l'état actif/inactif.</p>
+
+  <!-- NAVIGATION -->
+  <div class="sub-label">🗂️ ICÔNES DE NAVIGATION — Set partagé</div>
+  <div class="prompt-card">
+    <div class="prompt-card-header hc-icons">
+      <div class="prompt-card-header-left">
+        <span class="prompt-card-emoji">🧭</span>
+        <div>
+          <div class="prompt-card-title">Set Icônes Navigation</div>
+          <div class="prompt-card-sub">Ligne épurée — états actif / inactif / hover</div>
+        </div>
+      </div>
+      <div class="prompt-card-profil">
+        <span class="profil-pill">👨‍💼</span>
+        <span class="profil-pill">👨‍🏫</span>
+        <span class="profil-pill">🎓</span>
+      </div>
+    </div>
+    <div class="prompt-card-body">
+      <div class="format-row">
+        <span class="format-pill fp-svg">SVG</span>
+        <span class="format-pill fp-png">PNG</span>
+        <span class="format-pill fp-size">32×32px</span>
+        <span class="format-pill fp-size">64×64px</span>
+        <span class="format-pill fp-size">Fond transparent</span>
+      </div>
+      <div class="prompt-text-wrap">
+        <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+        <div class="prompt-text"><span class="c-comment">-- SET ICÔNES NAVIGATION --</span>
+
+<span class="c-key">Icônes à créer :</span> <span class="c-str">Home/Dashboard, Cours/Livres, Utilisateurs/Profil, Statistiques/Graphique, Calendrier/Planning, Paramètres/Engrenage, Notification/Cloche, Recherche/Loupe, Trophée/Gamification, Quitter/Logout.</span>
+
+<span class="c-key">Style :</span> <span class="c-str">Icônes flat ligne épurée, stroke 2px, coins légèrement arrondis (radius 2px). Style cohérent entre toutes les icônes. Pas de remplissage sur l'état inactif (outline only). Remplissage dégradé subtil sur l'état actif.</span>
+
+<span class="c-key">États à produire :</span>
+<span class="c-val">• Inactif :</span> <span class="c-str">Stroke gris clair #94A3B8, fond transparent, opacité 70%</span>
+<span class="c-val">• Actif Admin :</span> <span class="c-str">Stroke + fill dégradé indigo #6366F1 vers #8B5CF6, légère lueur</span>
+<span class="c-val">• Actif Prof :</span> <span class="c-str">Stroke + fill vert menthe #6ECFB5, no glow</span>
+<span class="c-val">• Actif Étudiant :</span> <span class="c-str">Stroke + fill violet #8B7CF6, petite étoile dorée en overlay</span>
+<span class="c-val">• Hover :</span> <span class="c-str">Même que actif mais opacité 80%, légère mise à l'échelle +5%</span>
+
+<span class="c-key">Grille :</span> <span class="c-str">Toutes les icônes dans une grille propre 5×2 sur fond blanc #FFFFFF, espacement 24px, pour export groupé. Chaque icône bien centrée dans son espace 64×64px.</span>
+
+<span class="c-key">Format :</span> <span class="c-str">SVG de préférence, sinon PNG 64×64px fond transparent, x2 et x3 pour le responsive.</span></div>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Conseil Nano Banana :</strong> Génère d'abord toutes les icônes en version inactif (gris), puis utilise l'édition pour coloriser les 3 variantes d'état actif. Ça garantit la cohérence de style entre toutes les icônes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="sub-label">⚡ ICÔNES D'ACTION — Boutons & formulaires</div>
+  <div class="prompt-card">
+    <div class="prompt-card-header" style="background:linear-gradient(135deg,#8B5CF6,#E879A0)">
+      <div class="prompt-card-header-left">
+        <span class="prompt-card-emoji">⚡</span>
+        <div>
+          <div class="prompt-card-title">Set Icônes Actions</div>
+          <div class="prompt-card-sub">CTA, formulaires, statuts</div>
+        </div>
+      </div>
+      <div class="prompt-card-profil">
+        <span class="profil-pill">👨‍💼</span>
+        <span class="profil-pill">👨‍🏫</span>
+        <span class="profil-pill">🎓</span>
+      </div>
+    </div>
+    <div class="prompt-card-body">
+      <div class="format-row">
+        <span class="format-pill fp-svg">SVG</span>
+        <span class="format-pill fp-png">PNG</span>
+        <span class="format-pill fp-size">24×24px</span>
+        <span class="format-pill fp-size">Fond transparent</span>
+      </div>
+      <div class="prompt-text-wrap">
+        <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+        <div class="prompt-text"><span class="c-comment">-- SET ICÔNES ACTIONS --</span>
+
+<span class="c-key">Icônes à créer :</span> <span class="c-str">Ajouter/Plus, Modifier/Crayon, Supprimer/Corbeille, Télécharger, Partager, Envoyer/Flèche, Vérifier/Check, Fermer/X, Verrouillé/Cadenas, Déverrouillé, Voir/Œil, Masquer, Filtrer, Trier, Dupliquer.</span>
+
+<span class="c-key">Style :</span> <span class="c-str">Icônes minimalistes stroke 1.5px, très épurées. Coins arrondis radius 1.5px. Style "Lucide Icons" ou "Feather Icons" — pas trop géométrique, légèrement organique.</span>
+
+<span class="c-key">Couleurs :</span>
+<span class="c-val">• Actions positives (ajouter, vérifier, envoyer) :</span> <span class="c-str">#10B981 vert</span>
+<span class="c-val">• Actions neutres (modifier, voir, filtrer) :</span> <span class="c-str">#6366F1 indigo</span>
+<span class="c-val">• Actions destructives (supprimer, fermer) :</span> <span class="c-str">#EF4444 rouge</span>
+<span class="c-val">• Actions système (verrouillé, télécharger) :</span> <span class="c-str">#94A3B8 gris</span>
+
+<span class="c-key">Grille :</span> <span class="c-str">5×3 sur fond blanc, espacement 20px, chaque icône dans carré 48×48px centré.</span>
+
+<span class="c-key">Format :</span> <span class="c-str">SVG individuel + PNG 24×24px fond transparent.</span></div>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Conseil Nano Banana :</strong> Crée d'abord une icône "maître" (ex: le check ✓) qui définit le style de trait, puis utilise-la comme image de référence pour générer toutes les autres icônes du set.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ANIMATIONS ══════════ -->
+<div id="tab-anim" class="section">
+  <div class="section-title">
+    <div class="icon-bg" style="background:rgba(245,158,11,0.12)">🎬</div>
+    Animations — Lottie & Micro-interactions
+  </div>
+  <p class="section-desc">Prompts pour les animations Lottie et les images-clés des micro-interactions. Note : Nano Banana génère les frames statiques — tu les animes ensuite dans LottieFiles ou After Effects.</p>
+
+  <!-- LOADERS -->
+  <div class="sub-label">⏳ LOADERS & ÉTATS VIDES</div>
+  <div class="prompt-card">
+    <div class="prompt-card-header hc-anim">
+      <div class="prompt-card-header-left">
+        <span class="prompt-card-emoji">⏳</span>
+        <div>
+          <div class="prompt-card-title">Loaders & Empty States</div>
+          <div class="prompt-card-sub">Frames pour animation Lottie</div>
+        </div>
+      </div>
+      <div class="prompt-card-profil">
+        <span class="profil-pill">👨‍💼</span>
+        <span class="profil-pill">👨‍🏫</span>
+        <span class="profil-pill">🎓</span>
+      </div>
+    </div>
+    <div class="prompt-card-body">
+      <div class="format-row">
+        <span class="format-pill fp-png">PNG</span>
+        <span class="format-pill fp-json">JSON Lottie</span>
+        <span class="format-pill fp-size">400×400px</span>
+        <span class="format-pill fp-size">Fond transparent</span>
+      </div>
+      <div class="prompt-text-wrap">
+        <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+        <div class="prompt-text"><span class="c-comment">-- LOADERS & EMPTY STATES (Frames statiques) --</span>
+
+<span class="c-key">Animations à créer (3 frames chacune : début / milieu / fin) :</span>
+
+<span class="c-val">1. Loader Admin (dark) :</span>
+<span class="c-str">Cercle de chargement indigo #6366F1 sur fond sombre #1E2640. Stroke 4px, arc animable 270°. Lueur intérieure violette subtile. Style minimal haute-tech. Taille 80×80px centré dans 400×400px.</span>
+
+<span class="c-val">2. Loader Prof (light) :</span>
+<span class="c-str">Points rebondissants en vert menthe #6ECFB5, 3 cercles de 12px avec délai en cascade. Fond blanc transparent. Style doux et rassurant. Centré 400×80px.</span>
+
+<span class="c-val">3. Loader Étudiant (gamifié) :</span>
+<span class="c-str">Étoile dorée #F5C842 qui tourne et pulse, entourée de petites particules violettes #8B7CF6. Style playful. Fond transparent. 120×120px dans 400×400px.</span>
+
+<span class="c-val">4. Empty State — Aucun cours :</span>
+<span class="c-str">Illustration minimaliste d'un livre ouvert avec un point d'interrogation flottant. Couleurs douces, style flat 2D. Message visuel "Pas encore de contenu". Taille 300×200px.</span>
+
+<span class="c-val">5. Empty State — Pas de résultats :</span>
+<span class="c-str">Loupe avec un visage triste stylisé, entourée de petits éléments dispersés. Style amical. Tons neutres avec accent indigo. 280×180px.</span>
+
+<span class="c-key">Format :</span> <span class="c-str">PNG fond transparent pour chaque frame. Exporte ensuite dans LottieFiles pour animer.</span></div>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Conseil Nano Banana :</strong> Génère d'abord la frame "milieu" (état le plus expressif), puis utilise-la comme référence pour générer les frames début et fin. Ensuite importe les 3 frames dans <strong>LottieFiles Creator</strong> pour l'animation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MICRO-INTERACTIONS -->
+  <div class="sub-label">✨ MICRO-INTERACTIONS & SUCCESS STATES</div>
+  <div class="prompt-card">
+    <div class="prompt-card-header hc-anim-stud">
+      <div class="prompt-card-header-left">
+        <span class="prompt-card-emoji">✨</span>
+        <div>
+          <div class="prompt-card-title">Micro-interactions & Succès</div>
+          <div class="prompt-card-sub">Achievement, XP gain, validation</div>
+        </div>
+      </div>
+      <div class="prompt-card-profil">
+        <span class="profil-pill">🎓 Étudiant</span>
+      </div>
+    </div>
+    <div class="prompt-card-body">
+      <div class="format-row">
+        <span class="format-pill fp-png">PNG</span>
+        <span class="format-pill fp-gif">GIF</span>
+        <span class="format-pill fp-json">JSON Lottie</span>
+        <span class="format-pill fp-size">300×300px</span>
+      </div>
+      <div class="prompt-text-wrap">
+        <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+        <div class="prompt-text"><span class="c-comment">-- MICRO-INTERACTIONS ÉTUDIANT --</span>
+
+<span class="c-val">1. XP Gain (+50 XP) :</span>
+<span class="c-str">Chiffre "+50 XP" qui apparaît en grand en police Poppins bold, couleur dorée #F5C842 avec contour violet #8B7CF6. Entouré de petites étoiles et particules qui explosent vers l'extérieur. Fond transparent. Style pop et satisfaisant. 3 frames : apparition / plein écran / disparition.</span>
+
+<span class="c-val">2. Achievement Débloqué :</span>
+<span class="c-str">Badge circulaire doré avec trophée 🏆 au centre qui pulse et brille. Anneau violet animable autour. Particules dorées et violettes qui s'éparpillent. Fond transparent. 200×200px. 4 frames progression.</span>
+
+<span class="c-val">3. Réponse Correcte :</span>
+<span class="c-str">Checkmark vert menthe #6ECFB5 qui se dessine progressivement dans un cercle. Fond légèrement vert très clair. Rebond final satisfaisant. 80×80px. 3 frames.</span>
+
+<span class="c-val">4. Streak Maintenu :</span>
+<span class="c-str">Flamme 🔥 rose/magenta #E879A0 qui grandit et pulse avec des étincelles. Compteur "7j" en Poppins bold blanc. Fond sombre transparent. 120×120px. 3 frames.</span>
+
+<span class="c-val">5. Niveau Supérieur :</span>
+<span class="c-str">Explosion de confettis violet #8B7CF6 et rose #E879A0 avec badge "LEVEL UP" central en Poppins 800. Étoiles dorées. Grand format 400×300px. 5 frames progression.</span>
+
+<span class="c-key">Format :</span> <span class="c-str">PNG fond transparent par frame, puis assemblage GIF ou import LottieFiles.</span></div>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Conseil Nano Banana :</strong> Pour les animations de particules, génère d'abord l'état final (explosion complète) puis demande à Nano Banana de créer les étapes précédentes en utilisant l'image finale comme référence inversée.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAR PROFIL ══════════ -->
+<div id="tab-profil" class="section">
+  <div class="section-title">
+    <div class="icon-bg" style="background:rgba(139,124,246,0.12)">🧩</div>
+    Assets par Profil — Déclinaisons complètes
+  </div>
+  <p class="section-desc">Prompts spécifiques pour chaque profil : illustrations d'onboarding, avatars, backgrounds et éléments UI propres à chaque interface.</p>
+
+  <div class="profil-tabs">
+    <button class="profil-tab pt-admin active" onclick="showProfilTab('admin')">👨‍💼 Admin</button>
+    <button class="profil-tab pt-prof"  onclick="showProfilTab('prof')">👨‍🏫 Prof</button>
+    <button class="profil-tab pt-stud"  onclick="showProfilTab('stud')">🎓 Étudiant</button>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="profil-admin" class="profil-panel active">
+    <div class="prompt-card">
+      <div class="prompt-card-header hc-profil-admin">
+        <div class="prompt-card-header-left">
+          <span class="prompt-card-emoji">👨‍💼</span>
+          <div>
+            <div class="prompt-card-title">Pack Assets Admin</div>
+            <div class="prompt-card-sub">Onboarding · Avatars · Background dark</div>
+          </div>
+        </div>
+        <div class="prompt-card-profil"><span class="profil-pill">Admin Only</span></div>
+      </div>
+      <div class="prompt-card-body">
+        <div class="format-row">
+          <span class="format-pill fp-png">PNG</span>
+          <span class="format-pill fp-webp">WebP</span>
+          <span class="format-pill fp-size">Variable</span>
+          <span class="format-pill fp-size">Fond sombre</span>
+        </div>
+        <div class="prompt-text-wrap">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+          <div class="prompt-text"><span class="c-comment">-- PACK ASSETS ADMIN --</span>
+
+<span class="c-val">1. Écran Onboarding Admin :</span>
+<span class="c-str">Illustration vectorielle d'un panneau de contrôle futuriste en vue isométrique, avec écrans multiples affichant des graphiques en temps réel, des KPIs qui clignotent doucement, une carte du monde avec points de données. Ambiance command center. Fond #0F1729, éléments indigo/violet/ambre. 800×500px.</span>
+
+<span class="c-val">2. Avatar Admin par défaut :</span>
+<span class="c-str">Avatar stylisé neutre (silhouette professionnelle sans traits distinctifs) sur fond circulaire dégradé indigo #6366F1 vers violet #8B5CF6. Style flat 3D, expression neutre et professionnelle. Badge "ADMIN" doré en bas à droite. 200×200px fond transparent.</span>
+
+<span class="c-val">3. Background Pattern Admin :</span>
+<span class="c-str">Pattern géométrique subtil pour fond de page admin. Grille de points très légers (#1E2640 sur #0F1729), avec quelques hexagones en filigrane indigo à 5% d'opacité. Seamless tile 400×400px.</span>
+
+<span class="c-val">4. Illustration "Aucun utilisateur" :</span>
+<span class="c-str">Silhouette vide avec point d'interrogation dans un cercle indigo, entourée de petits éléments de dashboard vides (graphiques plats, tables vides). Style épuré dark mode. Palette indigo/sombre. 320×200px.</span>
+
+<span class="c-val">5. Illustration "Rapport généré" :</span>
+<span class="c-str">Document numérique qui sort d'un ordinateur avec des graphiques positifs dessus, entouré de petites étoiles vertes de succès. Couleurs : vert émeraude #10B981 et indigo #6366F1. 280×200px fond transparent.</span></div>
+        </div>
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <p><strong>Conseil Nano Banana :</strong> Pour le background pattern, génère-le en 400×400px puis utilise la fonction "tile" pour créer un pattern seamless. Applique-le ensuite en CSS avec <strong>background-repeat: repeat</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROF -->
+  <div id="profil-prof" class="profil-panel">
+    <div class="prompt-card">
+      <div class="prompt-card-header hc-profil-prof" style="border:1px solid rgba(110,207,181,0.3)">
+        <div class="prompt-card-header-left">
+          <span class="prompt-card-emoji">👨‍🏫</span>
+          <div>
+            <div class="prompt-card-title" style="color:#1A1A2E">Pack Assets Prof</div>
+            <div class="prompt-card-sub" style="color:#4DB8A0">Onboarding · Avatars · Illustrations cours</div>
+          </div>
+        </div>
+        <div class="prompt-card-profil"><span class="profil-pill" style="background:rgba(110,207,181,0.2);color:#4DB8A0;border-color:rgba(110,207,181,0.4)">Prof Only</span></div>
+      </div>
+      <div class="prompt-card-body">
+        <div class="format-row">
+          <span class="format-pill fp-png">PNG</span>
+          <span class="format-pill fp-webp">WebP</span>
+          <span class="format-pill fp-size">Variable</span>
+          <span class="format-pill fp-size">Fond clair</span>
+        </div>
+        <div class="prompt-text-wrap">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+          <div class="prompt-text"><span class="c-comment">-- PACK ASSETS PROF --</span>
+
+<span class="c-val">1. Écran Onboarding Prof :</span>
+<span class="c-str">Illustration chaleureuse d'une salle de classe numérique vue du dessus, avec des cartes de cours disposées en grille, un calendrier sur le côté et des icônes d'étudiants représentés par des avatars colorés. Style flat 3D doux. Fond #F8F7FF, éléments vert menthe et lavande. 800×500px.</span>
+
+<span class="c-val">2. Avatar Prof par défaut :</span>
+<span class="c-str">Avatar enseignant neutre stylisé (silhouette avec tablette ou livre), sur fond circulaire dégradé vert menthe #6ECFB5 vers #4DB8A0. Style flat 3D bienveillant. Badge "PROF" vert en bas à droite. 200×200px fond transparent.</span>
+
+<span class="c-val">3. Illustration "Cours créé avec succès" :</span>
+<span class="c-str">Livre ouvert qui s'envole avec des feuilles et des étoiles vertes autour. Couleurs menthe et lavande #A78BFA. Style célébration douce. 280×200px fond transparent.</span>
+
+<span class="c-val">4. Illustration "Planning vide" :</span>
+<span class="c-str">Calendrier stylisé avec des cases vides et un petit personnage enseignant qui regarde son agenda. Expression interrogative mais détendue. Tons gris clair et menthe. 300×200px.</span>
+
+<span class="c-val">5. Thumbnail de catégorie de cours :</span>
+<span class="c-str">3 variantes de thumbnail pour cards de cours : (a) React — composants 3D isométriques bleus, (b) Node.js — engrenages et serveurs verts, (c) CSS — pinceau et palette de couleurs. Chaque thumbnail 400×200px fond dégradé doux.</span></div>
+        </div>
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <p><strong>Conseil Nano Banana :</strong> Pour les thumbnails de cours, génère d'abord un "template" de style (ex: le thumbnail React), puis utilise-le comme référence pour générer les variantes Node.js et CSS en changeant seulement le contenu central.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTUDIANT -->
+  <div id="profil-stud" class="profil-panel">
+    <div class="prompt-card">
+      <div class="prompt-card-header hc-profil-stud" style="border:1px solid rgba(139,124,246,0.3)">
+        <div class="prompt-card-header-left">
+          <span class="prompt-card-emoji">🎓</span>
+          <div>
+            <div class="prompt-card-title" style="color:#1A1A2E">Pack Assets Étudiant</div>
+            <div class="prompt-card-sub" style="color:#8B7CF6">Onboarding · Avatars · Gamification</div>
+          </div>
+        </div>
+        <div class="prompt-card-profil"><span class="profil-pill" style="background:rgba(139,124,246,0.2);color:#8B7CF6;border-color:rgba(139,124,246,0.4)">Étudiant Only</span></div>
+      </div>
+      <div class="prompt-card-body">
+        <div class="format-row">
+          <span class="format-pill fp-png">PNG</span>
+          <span class="format-pill fp-webp">WebP</span>
+          <span class="format-pill fp-size">Variable</span>
+          <span class="format-pill fp-size">Fond clair / transparent</span>
+        </div>
+        <div class="prompt-text-wrap">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 Copier</button>
+          <div class="prompt-text"><span class="c-comment">-- PACK ASSETS ÉTUDIANT --</span>
+
+<span class="c-val">1. Écran Onboarding Étudiant :</span>
+<span class="c-str">Scène dynamique d'un étudiant qui "décolle" vers le haut comme une fusée, entouré de livres numériques flottants, d'icônes de code, et de badges de progression. Style 3D coloré et énergique. Fond dégradé #FAF8FF vers #F5F0FF, éléments violet/rose/doré. 800×500px.</span>
+
+<span class="c-val">2. Système d'Avatars Personnalisables :</span>
+<span class="c-str">Grille de 6 avatars étudiants stylisés différents (diversité : 3 garçons / 3 filles, tenues variées), chacun sur fond circulaire dégradé violet #8B7CF6. Style 3D cartoon moderne type Bitmoji mais plus mature. Expressions joyeuses et motivées. 150×150px chacun, fond transparent.</span>
+
+<span class="c-val">3. Trophées par niveau :</span>
+<span class="c-str">5 trophées 3D progressifs : (1) Bronze simple, (2) Argent avec étoile, (3) Or brillant, (4) Platine avec gemmes, (5) Diamant légendaire avec aura. Style rendu 3D réaliste, qualité game. Hauteurs progressives de 60px à 120px. Fond transparent.</span>
+
+<span class="c-val">4. Cartes de badges de compétences :</span>
+<span class="c-str">6 badges hexagonaux de compétences tech : React (bleu), Node.js (vert), CSS (rose), JavaScript (jaune), Git (orange), SQL (violet). Style badge numérique avec icône centrale flat et anneau coloré. 100×100px fond transparent.</span>
+
+<span class="c-val">5. Fond "Completion" — Cours terminé :</span>
+<span class="c-str">Arrière-plan de célébration : explosion de confettis violet #8B7CF6, rose #E879A0 et doré #F5C842. Streamers et étoiles dispersés. Utilisé derrière la modal de fin de cours. 800×500px fond transparent.</span></div>
+        </div>
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <p><strong>Conseil Nano Banana :</strong> Pour les avatars, génère les 6 en une seule grille 3×2 pour assurer la cohérence de style. Ensuite utilise la fonction de recadrage pour exporter chaque avatar individuellement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ GUIDE ══════════ -->
+<div id="tab-guide" class="section">
+  <div class="section-title">
+    <div class="icon-bg" style="background:rgba(99,102,241,0.12)">📖</div>
+    Guide d'utilisation — Nano Banana
+  </div>
+  <p class="section-desc">Comment utiliser ces prompts efficacement dans Nano Banana pour obtenir des assets cohérents avec ton design system.</p>
+
+  <div class="guide-card">
+    <h4>🔄 Workflow recommandé</h4>
+    <div class="workflow-row">
+      <div class="wf-step">1. Exporte<br>le design system<br>en capture</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">2. Ouvre<br>Nano Banana<br>+ image de réf</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">3. Colle<br>le prompt<br>de cette page</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">4. Génère<br>et itère<br>(edit)</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">5. Exporte<br>PNG/SVG<br>fond transparent</div>
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <h4>💡 Conseils clés pour Nano Banana</h4>
+    <div class="guide-step">
+      <div class="step-num sn-indigo">1</div>
+      <div class="step-body">
+        <h5>Toujours passer une image de référence</h5>
+        <p>Nano Banana est excellent en "in-context generation". Joins toujours une capture du tab correspondant du design system (palette Admin, Prof ou Étudiant) pour que les couleurs soient précises.</p>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="step-num sn-mint">2</div>
+      <div class="step-body">
+        <h5>Générer d'abord la version "maître"</h5>
+        <p>Pour les sets d'icônes ou les séries d'illustrations, génère toujours un premier élément qui définit le style, puis utilise-le comme référence pour les suivants.</p>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="step-num sn-violet">3</div>
+      <div class="step-body">
+        <h5>Utiliser "Edit" pour les variantes de profil</h5>
+        <p>Si une illustration Admin convient mais que tu veux une version Prof, utilise la fonction Edit de Nano Banana en précisant : "change la palette en vert menthe #6ECFB5, fond clair #F8F7FF, garder le même style".</p>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="step-num sn-amber">4</div>
+      <div class="step-body">
+        <h5>Préciser systématiquement "fond transparent"</h5>
+        <p>Tous les assets du design system doivent être sur fond transparent (PNG) pour pouvoir être utilisés sur les différents backgrounds des 3 profils. Indique-le explicitement dans chaque prompt.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <h4>📐 Formats recommandés par type d'asset</h4>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F8FAFC">
+          <th style="padding:10px 14px;text-align:left;font-family:var(--font-display);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#64748B;border-bottom:2px solid #E2E8F0">Type</th>
+          <th style="padding:10px 14px;text-align:left;font-family:var(--font-display);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#64748B;border-bottom:2px solid #E2E8F0">Format</th>
+          <th style="padding:10px 14px;text-align:left;font-family:var(--font-display);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#64748B;border-bottom:2px solid #E2E8F0">Taille</th>
+          <th style="padding:10px 14px;text-align:left;font-family:var(--font-display);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#64748B;border-bottom:2px solid #E2E8F0">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">Illustrations Hero</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9"><span style="background:#EEF2FF;color:#6366F1;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">PNG</span></td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">1200×800px</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9;color:#64748B">@2x pour retina</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">Icônes UI</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9"><span style="background:#F0FDF9;color:#4DB8A0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">SVG</span></td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">24×24 / 32×32px</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9;color:#64748B">Vectoriel = scalable</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">Avatars</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9"><span style="background:#EEF2FF;color:#6366F1;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">PNG</span></td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">200×200px</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9;color:#64748B">Fond transparent</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">Animations Lottie</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9"><span style="background:#FFFBEB;color:#D97706;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">JSON</span></td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">Variable</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9;color:#64748B">Frames PNG → LottieFiles</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">Backgrounds</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9"><span style="background:#F5F3FF;color:#8B7CF6;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">WebP</span></td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9">800×500px</td><td style="padding:10px 14px;border-bottom:1px solid #F1F5F9;color:#64748B">WebP = plus léger</td></tr>
+        <tr><td style="padding:10px 14px">Thumbnails cours</td><td style="padding:10px 14px"><span style="background:#F5F3FF;color:#8B7CF6;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">WebP</span></td><td style="padding:10px 14px">400×200px</td><td style="padding:10px 14px;color:#64748B">Ratio 2:1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /ds-content -->
+
+<script>
+const TABS = ['illus','icons','anim','profil','guide'];
+
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const idx = TABS.indexOf(name);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+
+function showProfilTab(name) {
+  document.querySelectorAll('.profil-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.profil-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('profil-' + name).classList.add('active');
+  document.querySelector('.pt-' + name).classList.add('active');
+}
+
+function copyPrompt(btn) {
+  const text = btn.nextElementSibling.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ Copié !';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copier';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
